@@ -45,15 +45,6 @@ Edit `config/sources.yaml` — no code changes needed. Add an RSS feed under
 
 ## Telegram setup (not done yet)
 
-1. Go to https://my.telegram.org, log in with your phone number, open "API
-   development tools", create an app. You'll get an `api_id` and `api_hash`.
-2. Put them in `.env` as `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`.
-3. Add channel usernames (no `@`, no `https://t.me/` prefix) to
-   `telegram_channels` in `config/sources.yaml`.
-4. Run `uv run python -m newsclf.ingestion` — the first run will ask you to log in
-   interactively (phone number + code sent to Telegram) and saves a `.session` file
-   so you won't be asked again.
-
 ## Preprocessing (step 2)
 
 ```
@@ -126,13 +117,3 @@ read it. The `daily_pipeline` DAG (in `dags/daily_pipeline.py`) runs
 fire. Trigger a run manually to test:
 `docker compose exec airflow airflow dags trigger daily_pipeline`.
 
-## What's next
-
-- Weekly retraining DAG — same pattern as `daily_pipeline.py`, pointed at a new
-  `/internal/run-training` endpoint, on a `0 3 * * 0` (Sunday 3am) schedule. The
-  "don't demote a worse model" guard in `training.py` already makes this safe to
-  run unattended.
-- Evidently AI drift monitoring, to trigger retraining automatically instead of
-  only on a fixed schedule.
-- S3 for model/dataset backups (currently local `data/`/`mlartifacts/` folders).
-- Finish Telegram ingestion once real `api_id`/`api_hash` credentials are added.
