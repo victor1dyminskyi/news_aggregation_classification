@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# secrets / local state
+.env
+*.session
+*.session-journal
+
+# datasets + mlflow local state
+data/
+mlartifacts/
+mlflow.db
+mlruns/

@@ -1,0 +1,17 @@
+rss_feeds:
+  - name: bbc_world
+    url: http://feeds.bbci.co.uk/news/world/rss.xml
+  - name: bbc_business
+    url: http://feeds.bbci.co.uk/news/business/rss.xml
+  - name: bbc_technology
+    url: http://feeds.bbci.co.uk/news/technology/rss.xml
+  - name: bbc_politics
+    url: http://feeds.bbci.co.uk/news/politics/rss.xml
+  - name: bbc_entertainment
+    url: http://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml
+  - name: guardian_world
+    url: https://www.theguardian.com/world/rss
+  - name: npr_news
+    url: https://feeds.npr.org/1001/rss.xml
+
+telegram_channels: []

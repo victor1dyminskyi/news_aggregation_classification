@@ -1,0 +1,9 @@
+.venv
+.git
+__pycache__
+data/
+mlartifacts/
+mlflow.db
+*.session
+*.session-journal
+.env

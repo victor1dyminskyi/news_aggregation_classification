@@ -1,0 +1,27 @@
+[project]
+name = "newsclf"
+version = "0.1.0"
+description = "News aggregation + classification MLOps pipeline"
+authors = [
+    { name = "victor1dyminskyi", email = "victor.dyminskyi@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.141.1",
+    "feedparser>=6.0.14",
+    "matplotlib>=3.11.1",
+    "mlflow>=3.15.0",
+    "pandas>=2.3.3",
+    "psycopg2-binary>=2.9.12",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.0",
+    "sqlalchemy>=2.0.51",
+    "telethon>=1.44.0",
+    "uvicorn[standard]>=0.52.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"

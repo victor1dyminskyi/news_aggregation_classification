@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: newsuser
+      POSTGRES_PASSWORD: newspass
+      POSTGRES_DB: newsdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://newsuser:newspass@postgres:5432/newsdb
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    # mounted at the SAME absolute path as the host project directory - mlflow's
+    # local artifact store records absolute paths, so this must match exactly for
+    # the container to find artifacts that were logged from the host.
+    volumes:
+      - ".:/Users/viktordyminskyi/Documents/vic/UCU/Data Science 2025 - 2027/Mlops/Final Project"
+      - "/Users/viktordyminskyi/Documents/vic/UCU/Data Science 2025 - 2027/Mlops/Final Project/.venv"
+    depends_on:
+      - postgres
+
+  airflow:
+    image: apache/airflow:2.10.4-python3.12
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+    depends_on:
+      - app
+
+volumes:
+  pgdata:
